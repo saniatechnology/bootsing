@@ -8,6 +8,7 @@ Keep it concise but human-readable. Update after every research round.
 - **Round 3:** 2026-09-24 — user-supplied URL batch (La Mercè + club/party links). Added 11 events (ids 187–197). New fetchable sources: dice.fm (JSON-LD), luma.com. RA + Instagram still unreadable.
 - **Round 4:** 2026-10-02 (Claude Fable 5.1, via WebFetch/WebSearch) — Friday pass for the rest of the current week (Fri 02 → Sun 04 Oct). 37 events assembled + validated in **append** mode (replace would have wiped the Mon–Thu rows). **DB insert was blocked by the sandbox** — run `scratchpad/insert-weekend.mjs` (see TODO 0). New fetchable sources: laut.es, heliogabal.com, beteve.cat festa-major pages, eventosfrikis.com, retroplayingbcn.es, lapedrera.com, nitbcn.com. barcelona.cat now answers 418 on WCA/Virreina pages.
 - **Window researched:** 2026-09-21 → 2026-10-18 (weeks of 09-21, 09-28, 10-05, 10-12)
+- **Brief change 2026-10-15:** scope widened to Barcelona + nearby towns (Sitges, Sant Cugat, Badalona, …); new interest 12 "Major cultural festivals" (incl. cinema), exempt from the smaller-wins bias; a regional festival sweep runs every round; multi-week events overlapping the target week are included with their real dates (dedupe on name + start). Earlier rounds followed the old rules, which is why Festival de Sitges was missed.
 - **Output file:** `research/researched-events.json`
 
 ---
@@ -31,7 +32,7 @@ Legend: ✅ useful & fetchable · ⚠️ partial (pagination/limited) · 🟨 JS
 | Fundació Joan Miró | fmirobcn.org/en/exhibitions/ | 🟨 | Extraction failed. Try browser automation next round. |
 | Arts Santa Mònica (fav) | artssantamonica.gencat.cat | 🟨 | Extraction failed on /en and /en/activitats. Try browser automation. |
 | Moog | moogbarcelona.com/en | 🟨 | Only club-hours boilerplate; agenda is JS. |
-| Resident Advisor | ra.co/events/es/barcelona | ⛔ | HTTP 403 on every path incl. individual `/events/<id>` (re-confirmed 2026-09-24). Best club/electronic/queer source — **needs another route** (browser, or xceed/clubbingspain). |
+| Resident Advisor | ra.co/events/es/barcelona | ⚠️ | Plain fetch: HTTP 403 on every path. **Browser works (2026-10-16):** open `es.ra.co/events/<id>` in the browser tool, wait for the device check to pass, then read the page's JSON-LD (`MusicEvent`: start/end, price, performers) + body text (genres, full lineup). Best club/electronic/queer source. |
 | DICE | dice.fm/event/<slug> | ✅ | Individual event pages carry schema.org `MusicEvent` JSON-LD (exact startDate/endDate, venue address, price). Reliable for club nights (e.g. La Terrrazza). |
 | Luma | luma.com/<code> | ✅ | Event pages are fetchable (date, time, venue, price, description). Good for social/party/meetup events (e.g. Sky Sinner). |
 | Instagram post | instagram.com/p/<id> | ⛔ | Cookie/login wall — `fetch_webpage` returns only the cookie consent page, no post text. User must paste caption/date/venue. |
@@ -131,6 +132,8 @@ See `research/researched-events.json` for full records. Titles+dates:
 - NEIGH: Festa Major de les Corts (10-02 → 10-12); Festa Major de Sarrià (10-02 → 10-12); Festa Major de la Barceloneta (09-25 → 10-05, real start kept); Festa Major del Congrés (10-03 → 10-11)
 - ARCH: Aparadors d'Arquitectura (10-03 → 10-10, ~100 shop windows)
 - **Already in DB, not re-added:** Eric Mumford, Tresor (CCCB); Mount Kimbie, 2Spicy, Oney1, Prestige Pak, Function 30, Blood Red Shoes, The Riven (Razz); OH! Comics Fest; Mies Pavilion open day; CityMakers routes; Llars Mundet tour.
+- **User-supplied 2026-10-16:** Latineo: Manuka Honey + Kinara @ Sala Upload (10-16, 23:59–06:00, €22.75) [MUS/latin, status interesting] — id 303, from ra.co/events/2551363 via browser.
+- **User-supplied 2026-10-18:** Queer Spam Poetry, 3rd edition × Barcelona Queer Film Festival @ Cinema Maldà (10-23, 20:30, €6.15 online / €7 door) [QUEER] — id 304, from instagram.com/p/DeZD1K7jczs via browser (caption readable from the page's `og:description` meta, no login needed). Added week 10-19..10-25 (position 8) so it's visible.
 
 ## Checked but SKIPPED as uninteresting (ignore in future rounds)
 Reason in brackets. Mostly big-room/mainstream per user's "skip" bias.
@@ -140,7 +143,7 @@ Reason in brackets. Mostly big-room/mainstream per user's "skip" bias.
 - Razzmatazz (R4): Sr Blanco (cancelled); Kermesse Redonda / Shé / Íñigo Quintero already on this list
 - Input High Fidelity Dance Club (R4): SHDW (10-02), Joyhauser (10-03) — big-room techno
 - CCCB (R4): Family workshop Macarena Recuerda; Xcèntric "Everything that Dances" (kids)
-- graf.cat (R4): art.santcugat, M|A|C Mataró, Bòlit Girona, La Panera Lleida items — outside Barcelona
+- graf.cat (R4): Bòlit Girona, La Panera Lleida items — too far (long trip). *Note: art.santcugat and M|A|C Mataró were also skipped in R4 as "outside Barcelona"; since 2026-10-15 nearby towns are in scope (brief §1), so re-check them.*
 - convoca.la (R4): vegan lunches/dinners, bike self-repair workshop (not cultural)
 - **Found but NOT verifiable, left out (R4):** La Paloma "meets Toy Tonics" (Stump Valley, ALOT, Sam Ruffillo, Gee Lane — 10-02, only via search snippet/RA 403; Hot Chip DJ set "03 Oct" turned out to be 2025); Glove Party w/ Zonzo (10-03); ULTRAVIOLETA @ La Nau (10-02 21:00, xceed JS-only). Re-check via dice.fm/event/<slug> if a slug turns up.
 - convoca.la: housing assemblies, vegan lunches, language classes, circus classes, data-center protest (not cultural events)
@@ -167,3 +170,4 @@ Reason in brackets. Mostly big-room/mainstream per user's "skip" bias.
 7. Next week (10-05..10-11): Swab (8–10 Oct), PopAir (9 Oct), Queer Market (10 Oct), Tech Up Nights (8 Oct, in DB), Santa Mònica Tue/Wed/Thu series (in DB). LAUT + Heliogàbal + beteve festa pages are now cheap weekly checks.
 8. barcelona.cat is bot-blocking (418/403) as of 2026-10-02 — WCA2026 routes, La Virreina, Fabra i Coats need a retry or browser automation.
 9. Settle the La Paloma question: find a fetchable source (dice.fm/event slugs or lapaloma-bcn site) — it had 2 unverified weekend nights this round.
+10. **Festival de Sitges 2026** (sitgesfilmfestival.com, running mid-October) was missed under the old scope rules — add it if it still overlaps the target weeks, then do the first regional festival sweep (brief §5 step 3). Also re-check art.santcugat / M|A|C Mataró on graf.cat.

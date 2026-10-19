@@ -53,9 +53,10 @@ function findSubmit(
 
 /**
  * Validate the model's `submit_week_events` payload and keep only events that
- * fall inside the researched week. Each candidate is checked on its own so one
- * malformed entry doesn't discard the whole batch; an end date outside the
- * week (or before the start) is clamped to the start date.
+ * overlap the researched week. Multi-week events (festivals, exhibitions) keep
+ * their real start and end even when those fall outside the week. Each
+ * candidate is checked on its own so one malformed entry doesn't discard the
+ * whole batch; an end date before the start is clamped to the start date.
  */
 export function parseSubmittedEvents(
   input: unknown,
@@ -73,11 +74,33 @@ export function parseSubmittedEvents(
     const parsed = newEventInputSchema.safeParse(candidate);
     if (!parsed.success) continue;
     const e = parsed.data;
-    if (e.start < weekStart || e.start > weekEnd) continue;
-    const end = e.end < e.start || e.end > weekEnd ? e.start : e.end;
+    const end = e.end < e.start ? e.start : e.end;
+    if (e.start > weekEnd || end < weekStart) continue;
     events.push({ ...e, end });
   }
   return events;
+}
+
+function eventKey(e: { name: string; start: IsoDate }): string {
+  return `${e.name.trim().toLowerCase()}|${e.start}`;
+}
+
+/**
+ * Drops found events already present in `existing` (same name and start date),
+ * plus repeats within `found`. Keeps an ongoing multi-week event that an earlier
+ * week's research already stored from being inserted a second time.
+ */
+export function withoutDuplicates(
+  found: NewEventInput[],
+  existing: { name: string; start: IsoDate }[]
+): NewEventInput[] {
+  const seen = new Set(existing.map(eventKey));
+  return found.filter((e) => {
+    const key = eventKey(e);
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
 }
 
 /**
@@ -163,20 +186,22 @@ export async function runWeekResearch(
  * Researches a week's events and replaces the week's current contents with the
  * results: deletes events that START within the week, inserts the newly found
  * events, then re-reads the full list for the client. Multi-week events owned by
- * an earlier week (starting before this week) are left untouched.
+ * an earlier week (starting before this week) are left untouched, and are not
+ * re-inserted when the research finds them again as ongoing.
  */
 export async function researchAndReplaceWeek(
   weekStart: IsoDate,
   weekEnd: IsoDate,
   emit?: ProgressEmit
 ): Promise<ResearchApiResponse> {
-  const { events: found, reply } = await runWeekResearch(weekStart, weekEnd, emit);
+  const { events: researched, reply } = await runWeekResearch(weekStart, weekEnd, emit);
 
   emit?.({
     type: "stage",
-    label: `Saving ${found.length} event${found.length === 1 ? "" : "s"}…`,
+    label: `Saving ${researched.length} event${researched.length === 1 ? "" : "s"}…`,
   });
   const removed = await deleteEventsStartingInWeek(weekStart, weekEnd);
+  const found = withoutDuplicates(researched, await readEvents());
   for (const input of found) {
     await insertEvent(input);
   }

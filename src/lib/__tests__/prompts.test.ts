@@ -70,4 +70,10 @@ describe("buildResearchPrompt", () => {
   it("explains the shared taxonomy", () => {
     expect(buildResearchPrompt(ctx)).toContain("Music genre tags (MUS category only)");
   });
+
+  it("covers nearby towns and lets multi-day events keep their real dates", () => {
+    const prompt = buildResearchPrompt(ctx);
+    expect(prompt).toContain("Barcelona and nearby towns (e.g. Sitges");
+    expect(prompt).toContain("Give its real start\n  and end dates");
+  });
 });

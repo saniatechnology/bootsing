@@ -17,6 +17,10 @@ match this brief, validate them, and insert them into the Supabase `events` tabl
   favorite venues (section 2) regardless of the per-week count — they do not count against, and
   are not limited by, the 50 cap.
 - **User scope:** insert under `DEFAULT_USER_ID` (from `.env.local`) — the app's single current user.
+- **Geographic scope:** Barcelona **plus nearby towns** within easy day-trip reach — e.g. Sitges,
+  Sant Cugat, Badalona, L'Hospitalet, Viladecans, Terrassa, Sabadell, Mataró. Don't drop an event
+  just because it's outside the city limits; drop it only if it's a long trip away (e.g. Girona,
+  Lleida, Tarragona) and not a major festival (see section 2).
 
 ---
 
@@ -62,6 +66,12 @@ and the music I like for dancing.
 10. Neighborhood festivals — festes majors, La Mercè, etc.
 11. "Chic but interesting" standout events — polished picks that are still a genuine choice,
     not tourist spectacle
+12. Major cultural festivals — film / cinema, music, art, performance, literature — e.g. the
+    Sitges Film Festival, Serielizados Fest, Loop. Cultural events in general (including
+    cinema: festivals, premieres, special screenings, cycles) are welcome. **Exempt from the
+    "smaller / less-obvious wins" bias below:** include the important ones even when they're
+    big and well known. Pick the closest-fitting category (e.g. `CHIC`, `IND`, `GAME` for
+    genre / fantasy, `QUEER` for queer film).
 
 ### Music styles I like for dancing
 
@@ -97,7 +107,8 @@ Always check these on top of any other sources you might use.
 ### What to skip
 
 *General bias: favor independent, emerging, discovery-oriented events. When two options are
-similar, the smaller / less-obvious one wins.*
+similar, the smaller / less-obvious one wins. (Major cultural festivals — interest 12 — are the
+exception.)*
 
 - Tourist-oriented events
 - Big-room mainstream music acts
@@ -132,7 +143,13 @@ similar, the smaller / less-obvious one wins.*
     leaving it blank / `cost: "Unknown"`.
 - If a date is uncertain, set `approx: true` rather than dropping the event.
 - If price is unconfirmed, use `cost: "Unknown"` (or "Free" only when clearly free).
-- Only include events whose **start date falls within the target week**.
+- **Include every event that takes place on at least one day of the target week**, even if it
+  started earlier or ends after the week (festivals, exhibitions). Record its **real** `start`
+  and `end` — the calendar clips spanning events to each week automatically.
+  - Before inserting, **dedupe against the database** (same name + start date): an ongoing
+    event inserted by an earlier week's round must not be inserted again.
+  - In `replace` mode, only events *starting* in the target week are deleted, so ongoing
+    events from earlier weeks survive and are caught by the dedupe above.
 - Keep descriptions short (one or two sentences), factual, in English.
 
 ---
@@ -147,8 +164,8 @@ Each event must fit `NewEventInput`:
 | `name`   | yes      | event title                                    |
 | `venue`  | yes      | place / venue name                             |
 | `cat`    | yes      | one category key (below)                       |
-| `start`  | yes      | ISO`yyyy-mm-dd`, inside target week            |
-| `end`    | yes      | ISO`yyyy-mm-dd` (same as start for single-day) |
+| `start`  | yes      | ISO`yyyy-mm-dd`; may precede the target week for an ongoing event |
+| `end`    | yes      | ISO`yyyy-mm-dd` (same as start for single-day); may run past the week |
 | `cost`   | yes      | free text, e.g. "Free", "€12", "Unknown"      |
 | `desc`   | yes      | short description                              |
 | `link`   | yes      | source URL                                     |
@@ -180,8 +197,14 @@ Each event must fit `NewEventInput`:
 1. I read `research/research-log.md` (section 1b) to skip already-done / blocked / skipped work.
 2. I research the target week(s) per this brief using `fetch_webpage`, respecting the per-week
    cap (up to 50, not a target) and pulling **all** favorite-venue events on top of that.
-3. I assemble a validated `NewEventInput[]` and show it to you for a quick look.
-4. I update `research/research-log.md` with new sources, retrieved/skipped events, and TODOs.
-5. I run a throwaway script that (optionally deletes events starting in each week, then)
-   inserts them into Supabase with the correct column mapping.
-6. I re-query and report counts + titles; you reload the running dev app to see them.
+3. **Regional festival sweep:** for each target week, I search for major cultural festivals in
+   Barcelona and nearby towns (film, music, art, performance, literature) running that week or
+   in the following month — official festival sites, barcelona.cat / Catalan agenda
+   (agenda.cat, cultura.gencat.cat), and press listings. Matches go in under interest 12;
+   upcoming ones go in the log's "Out-of-window but noted for later".
+4. I assemble a validated `NewEventInput[]` and show it to you for a quick look.
+5. I update `research/research-log.md` with new sources, retrieved/skipped events, and TODOs.
+6. I run a throwaway script that (optionally deletes events starting in each week, then)
+   inserts them into Supabase with the correct column mapping, skipping events already in the
+   database (same name + start date).
+7. I re-query and report counts + titles; you reload the running dev app to see them.
