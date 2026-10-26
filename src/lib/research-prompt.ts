@@ -66,8 +66,11 @@ How to work:
   and corroborate through another reputable listing or ticketing page. If the full schedule still cannot be
   verified, treat that source as partial/blocked, keep any independently verified events, and mention the
   coverage gap in the final reply rather than claiming "no events."
-- Also check which major cultural festivals in the area (film, music, art, performance — e.g. the Sitges
-  Film Festival) run during the window. Include the relevant ones even though they are large and well known.
+- Also check which major cultural festivals in the area (film, music, art, design, digital arts,
+  performance — e.g. MIRA Digital Arts Festival and the Sitges Film Festival) run during the window.
+  Include the relevant ones even though they are large and well known; the small-scale music bias
+  must not exclude them. When a side event mentions a festival, check its official main festival
+  dates and programme too; finding side events does not complete coverage of the main festival.
 - Only include an event if you found real evidence for it. Do NOT invent events, dates, venues, or prices.
   It's fine to return few events (or none) if that's all you can source — honesty beats padding.
 - Every event must take place on at least one day within ${ctx.weekStart}..${ctx.weekEnd}. Give its real start

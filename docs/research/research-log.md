@@ -3,7 +3,7 @@
 Persistent, cross-round notes so future research passes don't repeat work.
 Keep it concise but human-readable. Update after every research round.
 
-- **Last round:** 2026-10-26 (by Copilot, browser agendas plus original event/registration pages; Round 6, Tech-only, uploaded)
+- **Last round:** 2026-10-26 (by Copilot; Round 6b, MIRA main-festival correction and creative-arts preferences, uploaded)
 - **Round 2:** 2026-09-21 — deep-dive on Sep 28–Oct 18 to populate the later weeks (added 27 events; TECH gap closed, Santa Mònica now fetchable).
 - **Round 3:** 2026-09-24 — user-supplied URL batch (La Mercè + club/party links). Added 11 events (ids 187–197). New fetchable sources: dice.fm (JSON-LD), luma.com. RA + Instagram still unreadable.
 - **Round 4:** 2026-10-02 (Claude Fable 5.1, via WebFetch/WebSearch) — Friday pass for the rest of the current week (Fri 02 → Sun 04 Oct). 37 events assembled + validated in **append** mode (replace would have wiped the Mon–Thu rows). **DB insert was blocked by the sandbox** — run `scratchpad/insert-weekend.mjs` (see TODO 0). New fetchable sources: laut.es, heliogabal.com, beteve.cat festa-major pages, eventosfrikis.com, retroplayingbcn.es, lapedrera.com, nitbcn.com. barcelona.cat now answers 418 on WCA/Virreina pages.
@@ -33,6 +33,7 @@ Legend: ✅ useful & fetchable · ⚠️ partial (pagination/limited) · 🟨 JS
 | Arts Santa Mònica (fav) | www.santamonica.cat/ca/visita/agenda | ✅ | Working Catalan agenda found through homepage. Read October, then select BOTH Novembre and 2026; selecting month alone leaves October results unchanged. Scrolled to end of November, through Nov 26. Detail pages may lack a main element: read body text instead. |
 | Tech Barcelona | techbarcelona.com/en/events | ✅ | Dated ecosystem events. Filter OUT online/webinars/giveaways/grants/abroad/deadlines. In-person BCN talks/meetups fill the TECH gap (Tech Up Nights, Shift AI, FAIR, afterworks). |
 | An Open Room Barcelona | anopenroom.com/barcelona | ✅ | Useful dated tech discovery agenda. Round 6 scrolled through both target weeks and beyond to Nov 13/footer. Open individual listings and follow original registration links: dates, prices and default two-hour durations can be wrong; see Round 6 corrections. |
+| MIRA Digital Arts Festival | mirafestival.com | ✅ | Main festival, art programme, timetable and tickets readable; browser consent dismissed and homepage/tickets scrolled to footer. Main 2026 edition billed Nov 6–7 at Fira Montjuïc, continuing to Nov 8 at 05:30. Do not confuse main festival with MIRA Week at Apolo. |
 | graf.cat (mandatory) | graf.cat/agenda/ | ✅ | Open homepage, follow AGENDA; /es/agenda/ and direct fetch failed while browser /agenda/ worked. Scroll and click BOTH Veure Tot buttons: upcoming dates and ongoing exhibitions expand independently. Upcoming list checked beyond Nov 8; ongoing list reached exhibitions ending in 2027. Open detail pages; some links are openings, not full exhibition runs. |
 | WCA2026 CityMakers | barcelona.cat/capitalmundialarquitectura/es/programa?tipus_format=Rutas | ⚠️ | Rutas filter shows 325 results but still lazy-loaded. Got Oct 1–9 routes (CityMakers Summit, Llars Mundet, Can Batlló, Barcelona Valenta). Oct 10–18 routes still need date-filter/browser. |
 | Fundació Joan Miró | fmirobcn.org/en/exhibitions/ | 🟨 | Extraction failed. Try browser automation next round. |
@@ -323,3 +324,28 @@ Reason in brackets. Mostly big-room/mainstream per user's "skip" bias.
   present; no metadata changes needed. Re-read and compared every inserted field and all
   **390 pre-existing rows**, including statuses. Live total **428**, **55 TECH** overall.
   Target weeks now show **20 / 24 TECH** and **91 / 90 events across all categories**.
+
+### Round 6b — MIRA correction and explicit creative-arts interest
+
+- **User clarification:** creative arts in general, especially design and digital art/design.
+  Expanded the art preference in the manual brief, seed and live Configuration; added the
+  existing major-cultural-festivals interest to live/seed preferences where it was missing.
+  Shared chat/research taxonomy now covers audiovisual/generative art, immersive installations,
+  interaction design, creative coding and art/technology crossovers. No new category needed.
+- **Diagnosis:** MIRA already qualified under the manual brief's art, electronic music and
+  major-cultural-festival interests. Its omission was a research gap, not a justified exclusion.
+  MIRA Week VJam and MIRA.exe were present but did not substitute for the main edition.
+  Research instructions now require following side-event references to the main festival.
+- **Verified official sources:** homepage, `/about/`, `/horarios/`, `/tickets/`, and the
+  September 22 digital-art programme announcement. Dismissed browser consent and scrolled
+  homepage and tickets to footer. Timetable has Friday 6 / Saturday 7 tabs and a digital-art
+  area open **17:30–05:30** both nights. Public day tickets **€63 + fees**, pass **€117 + fees**;
+  paired-ticket promotions available. Installations and AV performances include work by
+  Pinar Yoldas, Andreas Lutz, Sarabiotic, Onionlab and Nosaj Thing x Daito Manabe.
+- **Inserted:** **MIRA Digital Arts Festival 2026**, `GAL` (arts-led festival, Culture filter),
+  Fira Montjuïc. Billed **Nov 6–7**, stored **Nov 6 17:30 → Nov 8 05:30** to reflect
+  the final overnight session; real dates explained in description. Existing MIRA Week
+  activities retained separately. Do not duplicate the main festival under TECH or MUS.
+- **Receipt:** event **468** inserted; all **428** previous rows and statuses verified unchanged.
+  Live total **429**; research JSON **278** records. Live preferences reread and verified,
+  preserving unrelated items/sections and intro. Prompt regression suite: **11 tests passed**.

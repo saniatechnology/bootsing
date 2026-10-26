@@ -54,7 +54,10 @@ and the music I like for dancing.
 *In rough priority order — what I most want to discover first.*
 
 1. Independent / artist-run spaces
-2. Contemporary art & galleries — including openings and closings
+2. Creative arts, contemporary art & design — including galleries, openings and closings,
+   graphic and interaction design, digital art / digital design, audiovisual and generative
+   art, immersive installations, creative coding, and art / technology crossovers.
+   Creative arts in general are welcome; digital art and design are particular priorities.
 3. Queer events
 4. Music — pop / electronic, small-scale — discovery-oriented club nights and small-room
    shows, not big-room mainstream acts
@@ -70,8 +73,9 @@ and the music I like for dancing.
 10. Neighborhood festivals — festes majors, La Mercè, etc.
 11. "Chic but interesting" standout events — polished picks that are still a genuine choice,
     not tourist spectacle
-12. Major cultural festivals — film / cinema, music, art, performance, literature — e.g. the
-    Sitges Film Festival, Serielizados Fest, Loop. Cultural events in general (including
+12. Major cultural festivals — film / cinema, music, art, design, digital arts, performance,
+    literature — e.g. MIRA Digital Arts Festival, the Sitges Film Festival, Serielizados Fest,
+    Loop. Cultural events in general (including
     cinema: festivals, premieres, special screenings, cycles) are welcome. **Exempt from the
     "smaller / less-obvious wins" bias below:** include the important ones even when they're
     big and well known. Pick the closest-fitting category (e.g. `CHIC`, `IND`, `GAME` for
@@ -113,6 +117,19 @@ Always check these on top of any other sources you might use.
 - Local developer/community event pages and dated Meetup or Luma listings.
 - Official congress, conference and venue programmes; verify the Barcelona location,
   in-person attendance, actual event dates and ticket/registration details.
+
+### Creative arts, design and digital arts sources
+
+- MIRA Digital Arts Festival: https://mirafestival.com/ — check the main festival,
+  programme, installations and MIRA Week activities, not only partner-venue listings.
+- Disseny Hub Barcelona / DHub, OFFF, Llum BCN, LOOP, IDEAL and local art/design
+  schools and independent creative spaces: check dated official programmes, not assumed annual dates.
+- When a side event mentions a festival, follow the official festival site and check the
+  main edition against the target window. Side-event coverage is not main-festival coverage.
+- Use the existing best-fitting category: `GAL` for art/design exhibitions, installations
+  and arts-led festivals; `IND` for independent-space programming; `MUS` for primarily
+  musical performances; `TECH` for technical talks, creative-coding workshops and meetups.
+  Digital art is not automatically Tech. Do not duplicate a mixed event across categories.
 
 ### Calendar filter groups
 
@@ -239,7 +256,7 @@ Each event must fit `NewEventInput`:
 2. I research the target week(s) per this brief using `fetch_webpage`, respecting the per-week
    cap (up to 50, not a target) and pulling **all** favorite-venue events on top of that.
 3. **Regional festival sweep:** for each target week, I search for major cultural festivals in
-   Barcelona and nearby towns (film, music, art, performance, literature) running that week or
+   Barcelona and nearby towns (film, music, art, design, digital arts, performance, literature) running that week or
    in the following month — official festival sites, barcelona.cat / Catalan agenda
    (agenda.cat, cultura.gencat.cat), and press listings. Matches go in under interest 12;
    upcoming ones go in the log's "Out-of-window but noted for later".

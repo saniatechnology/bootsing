@@ -88,6 +88,23 @@ describe("buildResearchPrompt", () => {
     expect(prompt).toContain("Give its real start\n  and end dates");
   });
 
+  it("includes creative arts and checks main digital-arts festivals beyond side events", () => {
+    const prompt = buildResearchPrompt(ctx);
+    expect(prompt).toContain("Creative arts, design and especially digital art/design");
+    expect(prompt).toContain("Digital art is not automatically TECH");
+    expect(prompt).toContain("MIRA Digital Arts Festival");
+    expect(prompt).toContain("small-scale music bias");
+    expect(prompt).toContain("finding side events does not complete coverage of the main festival");
+    expect(
+      buildSystemPrompt({
+        todayIso: ctx.todayIso,
+        currentWeekIndex: 0,
+        weeks: WEEKS,
+        selectedEvents: [],
+      })
+    ).toContain("Creative arts, design and especially digital art/design");
+  });
+
   it("requires complete agenda checks, scrolling, detail-page verification, and explicit coverage gaps", () => {
     const prompt = buildResearchPrompt(ctx);
     expect(prompt).toContain(

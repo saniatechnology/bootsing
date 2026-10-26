@@ -6,7 +6,10 @@
       "note": "In rough priority order — what I most want to discover first.",
       "items": [
         { "label": "Independent / artist-run spaces" },
-        { "label": "Contemporary art & galleries", "detail": "Including openings and closings." },
+        {
+          "label": "Creative arts, contemporary art & design",
+          "detail": "Creative arts in general, especially digital art and digital design: galleries, openings and closings, graphic and interaction design, audiovisual and generative art, immersive installations, creative coding and art/technology crossovers."
+        },
         { "label": "Queer events" },
         {
           "label": "Music — pop / electronic, small-scale",
@@ -27,6 +30,10 @@
         {
           "label": "“Chic but interesting” standout events",
           "detail": "Polished picks that are still a genuine choice, not tourist spectacle."
+        },
+        {
+          "label": "Major cultural festivals",
+          "detail": "Film, music, art, design, digital arts, performance and literature festivals, including MIRA Digital Arts Festival, Sitges, Serielizados and LOOP. Include relevant major festivals even when large or well known; the small-scale music bias must not exclude them. Check the main festival as well as its side events."
         }
       ]
     },
