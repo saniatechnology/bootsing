@@ -76,4 +76,14 @@ describe("buildResearchPrompt", () => {
     expect(prompt).toContain("Barcelona and nearby towns (e.g. Sitges");
     expect(prompt).toContain("Give its real start\n  and end dates");
   });
+
+  it("requires complete agenda checks, scrolling, detail-page verification, and explicit coverage gaps", () => {
+    const prompt = buildResearchPrompt(ctx);
+    expect(prompt).toContain(
+      "not just the first few search results or the first page of an agenda"
+    );
+    expect(prompt).toContain("scroll the actual page/list to the bottom in increments");
+    expect(prompt).toContain("Open the individual detail page for every relevant candidate event");
+    expect(prompt).toContain('rather than claiming "no events."');
+  });
 });

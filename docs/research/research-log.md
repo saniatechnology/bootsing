@@ -3,11 +3,15 @@
 Persistent, cross-round notes so future research passes don't repeat work.
 Keep it concise but human-readable. Update after every research round.
 
-- **Last round:** 2026-09-21 (by Copilot / Opus 4.8, via `fetch_webpage`)
+- **Last round:** 2026-10-26 (by Copilot, via interactive browser and individual source pages; Round 5c)
 - **Round 2:** 2026-09-21 — deep-dive on Sep 28–Oct 18 to populate the later weeks (added 27 events; TECH gap closed, Santa Mònica now fetchable).
 - **Round 3:** 2026-09-24 — user-supplied URL batch (La Mercè + club/party links). Added 11 events (ids 187–197). New fetchable sources: dice.fm (JSON-LD), luma.com. RA + Instagram still unreadable.
 - **Round 4:** 2026-10-02 (Claude Fable 5.1, via WebFetch/WebSearch) — Friday pass for the rest of the current week (Fri 02 → Sun 04 Oct). 37 events assembled + validated in **append** mode (replace would have wiped the Mon–Thu rows). **DB insert was blocked by the sandbox** — run `scratchpad/insert-weekend.mjs` (see TODO 0). New fetchable sources: laut.es, heliogabal.com, beteve.cat festa-major pages, eventosfrikis.com, retroplayingbcn.es, lapedrera.com, nitbcn.com. barcelona.cat now answers 418 on WCA/Virreina pages.
-- **Window researched:** 2026-09-21 → 2026-10-18 (weeks of 09-21, 09-28, 10-05, 10-12)
+- **Round 5:** 2026-10-26 — researched the current and following calendar weeks (10-26..11-01 and 11-02..11-08); appended 17 sourced events to the JSON review artifact. No live database write.
+- **Round 5b:** 2026-10-26 — retried Sala Apolo in the JavaScript browser, accepted the cookie prompt, paged the date picker to November and scrolled through the lazy-loaded schedule. Checked event detail pages and appended 25 eligible Apolo listings for 10-26..11-08 (including free Apologia nights and the recurring dance parties). No live database write.
+- **Round 5c:** 2026-10-26 — recovered Razzmatazz, Santa Mònica, GRAF and Qlist in the browser for 10-26..11-08. Added 81 records: 37 Razzmatazz, 7 Santa Mònica, 26 other GRAF discoveries, 10 Qlist discoveries and 1 Razzmatazz show moved to Wolf. JSON now contains 239 records. No live database write.
+- **Round 5 upload:** 2026-10-26 — user approved database upload. Of 131 JSON records overlapping Oct 26–Nov 8, inserted 125 and skipped six existing name/start matches. Added both calendar weeks; preserved all 265 existing events and their statuses. Verified live weekly counts: 72 and 71, including ongoing events.
+- **Window researched:** 2026-09-21 → 2026-11-08 (weeks of 09-21, 09-28, 10-05, 10-12, 10-26, 11-02)
 - **Brief change 2026-10-15:** scope widened to Barcelona + nearby towns (Sitges, Sant Cugat, Badalona, …); new interest 12 "Major cultural festivals" (incl. cinema), exempt from the smaller-wins bias; a regional festival sweep runs every round; multi-week events overlapping the target week are included with their real dates (dedupe on name + start). Earlier rounds followed the old rules, which is why Festival de Sitges was missed.
 - **Output file:** `research/researched-events.json`
 
@@ -20,14 +24,14 @@ Legend: ✅ useful & fetchable · ⚠️ partial (pagination/limited) · 🟨 JS
 | Source | URL | Status | Notes |
 | --- | --- | --- | --- |
 | La Mercè 2026 | barcelona.cat/lamerce/en | ✅ | Festival 23–27 Sep. Rich dated+timed program (BAM music, MAC street arts, exhibitions). |
-| Sala Apolo (fav) | sala-apolo.com/en/schedule | ⚠️ | Week view w/ times. Only shows current week — **need pagination for October dates**. Clubs: Bresh, Nalgas(queer), Milkshake(queer), Oxido, El Dúplex, Nitsa(electronic), Diablada, Churros con chocolate. |
-| Razzmatazz (fav) | salarazzmatazz.com/en/agenda/ | ✅ | Full agenda w/ door times + prices, ~2 weeks out (to ~04 Oct). Re-fetch for later Oct. Weekly clubs: RazzClub, Fuego, Human, Torax, El Dirty, Mandanga, Common People, Iconiqa. |
+| Sala Apolo (fav) | sala-apolo.com/en/schedule | ⚠️ | Browser works: reset All Events and repeatedly scroll the actual HTML document, waiting for lazy-loaded batches. Covered through Nov 8 and reached Nov 9–12. Round 5b omitted some favorite-venue shows; see TODO. |
+| Razzmatazz (fav) | salarazzmatazz.com/en/agenda/ | ✅ | Browser retry succeeded by opening the bare-domain URL, which redirected to www. Reject cookies, scroll, click Load more. Expanded from Nov 6 through Nov 19; verified target-window detail pages. Shared-ticket club rooms grouped. See Round 5c for cancellations, relocation and conflicting times. |
 | CCCB (fav) | cccb.org/en/calendar | ✅ | Full multi-month dated calendar. Best single source. Note: homepage is /en, calendar is /en/calendar (NOT /en/whats-on → 404). |
 | MACBA | macba.cat/en/exhibitions | ✅ | Long-running exhibitions w/ date ranges. Good spanning GAL filler. |
 | WCA2026 Architecture | barcelona.cat/capitalmundialarquitectura/en/programme | ⚠️ | 1310 activities, lazy-loaded/paginated. First page ≈ 20–24 Sep only. **October routes need pagination/browser automation** (known issue, see docs/architecture.md). |
-| Arts Santa Mònica (fav) | santamonica.cat/en/exposicions-i-activitats | ✅ | WORKS (the .cat site, not gencat.cat). Full dated Oct–Dec program: Social Fest, Tuesdays of Video, Wed sound-and-body, Thu voice-and-word. Great for the thin weeks. |
+| Arts Santa Mònica (fav) | www.santamonica.cat/ca/visita/agenda | ✅ | Working Catalan agenda found through homepage. Read October, then select BOTH Novembre and 2026; selecting month alone leaves October results unchanged. Scrolled to end of November, through Nov 26. Detail pages may lack a main element: read body text instead. |
 | Tech Barcelona | techbarcelona.com/en/events | ✅ | Dated ecosystem events. Filter OUT online/webinars/giveaways/grants/abroad/deadlines. In-person BCN talks/meetups fill the TECH gap (Tech Up Nights, Shift AI, FAIR, afterworks). |
-| graf.cat (mandatory) | graf.cat/es/agenda | ✅ | Galleries/independent art agenda. “Próximos 30 días” + “en curso” spanning shows (e.g. Museu Tàpies Dora García). Only ~30 days visible; re-fetch later for deeper Oct. |
+| graf.cat (mandatory) | graf.cat/agenda/ | ✅ | Open homepage, follow AGENDA; /es/agenda/ and direct fetch failed while browser /agenda/ worked. Scroll and click BOTH Veure Tot buttons: upcoming dates and ongoing exhibitions expand independently. Upcoming list checked beyond Nov 8; ongoing list reached exhibitions ending in 2027. Open detail pages; some links are openings, not full exhibition runs. |
 | WCA2026 CityMakers | barcelona.cat/capitalmundialarquitectura/es/programa?tipus_format=Rutas | ⚠️ | Rutas filter shows 325 results but still lazy-loaded. Got Oct 1–9 routes (CityMakers Summit, Llars Mundet, Can Batlló, Barcelona Valenta). Oct 10–18 routes still need date-filter/browser. |
 | Fundació Joan Miró | fmirobcn.org/en/exhibitions/ | 🟨 | Extraction failed. Try browser automation next round. |
 | Arts Santa Mònica (fav) | artssantamonica.gencat.cat | 🟨 | Extraction failed on /en and /en/activitats. Try browser automation. |
@@ -54,7 +58,7 @@ Legend: ✅ useful & fetchable · ⚠️ partial (pagination/limited) · 🟨 JS
 | Luma city page | luma.com/barcelona | ⚠️ | Lists titles without dates — useless for a date window; individual event pages still ✅. |
 | xceed.me | xceed.me/es/barcelona/events | 🟨 | JS-only; only surfaces via search snippets (e.g. ULTRAVIOLETA @ La Nau 02 Oct) — not verifiable. |
 | La Bonne (fav) | labonne.org/activitats/ | ✅ | Official activities page with dated cultural programming and an archive. Include all available week events. |
-| Qlist Barcelona | qlist.app/cities/Spain/Barcelona/88 | ✅ | Dated Barcelona queer-event feed plus LGBTQ+ venue listings; use “Load more” and verify event details against primary sources. |
+| Qlist Barcelona | qlist.app/cities/Spain/Barcelona/88 | ✅ | Browser shows dated Events in Barcelona below city advice. Decline cookies, click the FIRST Load more (events, not venues), then scroll. Loaded dates through Nov 29, covering both weeks. Follow Visit website on detail pages: aggregator ranges can be shortened. |
 | Halo LGBT Barcelona | halolgbt.com/es/barcelona | ✅ | City-specific queer events listing; dated listings include venue, times, and prices. |
 
 ### Favorite venues still UN-sourced (from brief)
@@ -150,24 +154,87 @@ Reason in brackets. Mostly big-room/mainstream per user's "skip" bias.
 - CCCB: Institut d'Humanitats lecture series (El segle XVIII, Emily Dickinson, Foucault, etc. — recurring academic courses); family/kids Xcèntric cinema; Amics-only members events (except noted)
 
 ## Out-of-window but noted for later
-- CCCB: Serielizados Fest (TV series, 21–25 Oct); Bivac 2026 (29 Oct); World Press Photo (6 Nov–13 Dec); The Atomic Age (from 26 Nov); Josep Lluís Sert season
-- MACBA: Aurèlia Muñoz. Beings (opens 5 Nov)
+- CCCB: The Atomic Age (from 26 Nov); Josep Lluís Sert season. Bivac 2026 (29 Oct) and World Press Photo (6 Nov–13 Dec) were added to the target weeks in Round 5.
+- Nearby queer festivals: Endimaris Sitges (19–29 Nov) and Barcelona Queer Film Festival (23–29 Nov) [Halo LGBT; verify official programmes next round].
 - Swab Barcelona 2026 art fair: 8–10 Oct, Palau Victòria Eugènia (swab.barcelona) [GAL/CHIC — week of 10-05]
 - PopAir Barcelona (queer party) 9 Oct; Barcelona Queer Market, Eixample 10 Oct [QUEER — week of 10-05]
 - 080 Barcelona Fashion, 38th ed.: 20–23 Oct, Marina Vela–Port Vell; PLEC festival 21–22 Oct; free Open Area [FASH — week of 10-19]
 - 48h Open House Barcelona: 24–25 Oct [ARCH]
 - Befaco DIY eurorack workshop @ Hangar: 15 Nov (befaco.org/barcelona-workshop) [MUSPROD]
-- Festes majors still running into next week: Les Corts & Sarrià (to 12 Oct), Congrés (to 11 Oct) — already inserted as spanning events
+- Serielizados Fest (21–25 Oct), 080 Barcelona Fashion (20–23 Oct), and 48h Open House (24–25 Oct) had ended before this pass.
 
 ## TODO next round
-0. **Run the pending insert**: `cd /Users/sania/Dev/bootsing && node --env-file=.env.local <scratchpad>/insert-weekend.mjs` (reads `new-events.json` next to it; appends with name+start dedupe). Then paste the printed ids into the Round 4 block above.
-1. Paginate Apolo October + Razzmatazz mid-Oct (both only expose ~current+2 weeks); re-run for 10-05..10-18.
-2. Paginate WCA2026 program for Oct 10–18 routes (date filter / browser automation likely needed).
-3. Browser-automate Miró and RA (403) for GAL/electronic/queer. (Santa Mònica now solved via santamonica.cat.)
-4. Remaining gaps: MUSPROD (0) and GAME (1). Need synth shops / Meetup / comics shops / conventions.
-5. Find Fluid / Candy Darling / Ssuave (Instagram) — ask user for handles/links.
-6. Later Oct weeks (10-05..10-18) lean on Santa Mònica + spanning exhibitions + Biennial of Thought; re-mine Apolo/Razz when their agendas extend.
-7. Next week (10-05..10-11): Swab (8–10 Oct), PopAir (9 Oct), Queer Market (10 Oct), Tech Up Nights (8 Oct, in DB), Santa Mònica Tue/Wed/Thu series (in DB). LAUT + Heliogàbal + beteve festa pages are now cheap weekly checks.
-8. barcelona.cat is bot-blocking (418/403) as of 2026-10-02 — WCA2026 routes, La Virreina, Fabra i Coats need a retry or browser automation.
-9. Settle the La Paloma question: find a fetchable source (dice.fm/event slugs or lapaloma-bcn site) — it had 2 unverified weekend nights this round.
-10. **Festival de Sitges 2026** (sitgesfilmfestival.com, running mid-October) was missed under the old scope rules — add it if it still overlaps the target weeks, then do the first regional festival sweep (brief §5 step 3). Also re-check art.santcugat / M|A|C Mataró on graf.cat.
+0. Round 5 upload is complete for Oct 26–Nov 8 (see receipt below). The older Round 4 blocked import was not retried; do not bulk-upload historical JSON records as part of a current-week pass.
+1. Apolo's Round 5b exclusions need a separate correction: the favorite-venue rule requires all available shows, not only discovery picks. Recheck omitted headline/sold-out shows; do not repeat those exclusions.
+2. Razzmatazz, GRAF, Santa Mònica and Qlist retries are done (Round 5c). Recheck the specific source conflicts below, rather than treating these agendas as blocked.
+3. Recheck nearby-town galleries (art.santcugat and M|A|C Mataró) when graf.cat is available.
+4. Continue the source gap work for Fluid, Candy Darling and Ssuave; their schedules remain Instagram-only or otherwise unavailable.
+5. Continue MUSPROD and GAME discovery beyond the thin coverage in earlier rounds.
+6. Verify the official programmes for Endimaris Sitges (19–29 Nov) and Barcelona Queer Film Festival (23–29 Nov) before the next target-week import.
+
+## Round 5 — retrieved event titles (dedupe list)
+- 2026-10-26: Tu Peluca Me Suena – Late Show
+- 2026-10-28: Photoscriptures
+- 2026-10-29: Seminar with Paco Gómez and Laura C. Vela; Bivac 2026; I Festival de Cinema LGTBIAQ+ Llatinoamericà Diversivas (29–31 Oct)
+- 2026-10-31: Transplantades 2: què cogombres li passa a la meva planta
+- 2026-11-01: A beam of light
+- 2026-11-02: Seminar with Bonnie Honig; Bonnie Honig: Laughing in the Face of Disaster
+- 2026-11-03: Beirut: Cities and The Myth of Resilience
+- 2026-11-05: Aurèlia Muñoz. Beings (runs through 2 May 2027)
+- 2026-11-06: World Press Photo 2026 (runs through 13 Dec); A face made out of pixels; Radial #3: Andrea El Ameri, Panzetti/Ticconi and Camilo Mejía
+- 2026-11-07: Walking, Writing; Body, Algorithm, Image; Desire, dream, success, expense
+- **Checked but not added:** Kassava Urban Club and Popair dates were stale on their detail pages. Other recurring Arena listings (ICÓNICAS, Glow Fluor Night, Halloween) were omitted as repetitive/commercial; Tu Peluca was kept as the current dated late show. CCCB's Amics-only, family sessions and recurring academic-course listings were not added.
+- **Existing spanning events retained, not duplicated:** The Cult of Beauty; Anna Moreno. The Third Twist; Basel Abbas & Ruanne Abou-Rahme: Prisoners of Love; Counter-Information; A Museum Outside the Museum; Barcelona 2035; Proyecto Extramuros — Dora García; The Secret Life of Plants: Anselm Kiefer in the Grothe Collection.
+- **Database:** unchanged. Review the JSON records before any insert.
+
+### Round 5 source outcomes
+- **CCCB:** ✅ Calendar and event detail pages covered the target dates; prices were recorded where published and left Unknown otherwise.
+- **MACBA:** ✅ Official page verified the dates for Aurèlia Muñoz. Beings (5 Nov 2026–2 May 2027).
+- **Halo LGBT:** ⚠️ Useful for dated queer events, but recurring-event detail URLs can point to past editions. Tu Peluca Me Suena, Diversivas and Transplantades were directly checked; stale Kassava and Popair records were excluded.
+- **Apolo:** ⛔ Browser navigation failed and the text fetch returned only the cookie notice.
+- **Razzmatazz:** ⚠️ Listing rendered dates/times/prices but hid most event titles in extracted text; no unidentifiable entries were added.
+- **Santa Mònica / graf.cat:** ⛔ DNS/TLS and transport failures blocked this round's agenda checks.
+- **Qlist:** ⚠️ Page returned general city advice, not a dated event feed. **La Bonne:** ✅ no target-week event was visible. **bcn.convoca.la:** ✅ visible in-window listings were not a fit for the cultural brief.
+- **Festival sweep:** Sitges Film Festival was over before these weeks; Endimaris Sitges (19–29 Nov) and Barcelona Queer Film Festival (23–29 Nov) are saved for later verification.
+
+### Round 5b — Apolo retry
+- **Sala Apolo schedule:** ✅ Browser automation worked after accepting cookies. Scrolling the schedule loaded additional dates; the calendar had to be paged to November first. Official schedule showed target-week listings through 8 Nov.
+- **Detail pages checked:** Cindy Cats; b1n0; both Milkshake dates; El Dúplex (weekly Thu); Tussiwarriors; Nitsa Miss Bashful; Astin Cinthie / Paula Tape / Sama Yax; Apologia x DNBabes; Astin Me Siento Extraña; Halloween Bresh XL; MIRA Week VJam and MIRA.exe; Gurriers; Guarres!; Mouse on Mars & Lee “Scratch” Perry; Camellos; Astin horsegiirL; Haus of Beat; Vincen García; Repion; Black Pony; Bresh Club; Santero y Los Muchachos.
+- **Added:** 25 date-specific records to `researched-events.json`, covering 10-26..11-08. Exact times and ticket prices were used where the agenda/detail pages published them; otherwise cost is Unknown.
+- **Checked but omitted:** cancelled Aleks Syntek; sold-out Dorian and Nitsa: Oscar Mulero; other large/conventional headline shows (Sananda Maitreya, Ibrahim Maalouf, Digitalism, Farru / Pitingo & guests, Pendragon) were excluded under the brief's discovery/smaller-show bias. The 25 included records are date-specific, non-cancelled and not marked sold out.
+- **Database:** unchanged; records remain staged for user review.
+
+### Round 5c — other failed-source retries
+
+- **Window:** 26 Oct–8 Nov 2026, including events already underway. Added **81** records, bringing the JSON from 158 to **239**. These are curated general-source discoveries plus favorite-venue coverage; this is not an assertion that every GRAF or Qlist listing was imported.
+- **Razzmatazz — recovered:** initial www agenda and homepage navigations failed; opening `https://salarazzmatazz.com/en/agenda/` succeeded and redirected to www. Rejected cookies, scrolled to the bottom and clicked **Load more**. The initial batch stopped Nov 6; expanded agenda reached Nov 19, including every date through Nov 8. Opened individual concert and club pages. Saved 37 records, retaining sold-out shows with clear notices instead of silently excluding them. Shared-ticket rooms are represented by one event with room programmes in its description.
+  - **37 records:** Los Palmeras; Finojet/Tom River; Nanpa Básico; Dublon; El Dirty Pre-Halloween; No Te Va Gustar (both Oct 29 and 30); Ruel; Glossip; Mandanga del Terror; A.CHAL; both Razzlloween nights; ICONIQA/Niohuru X; Calva Louise; Mártin Sánchez; Fury; Bliss; The Browning; Poison Ruïn; ElGrandeToto; Cinema Stereo; Kid Francescoli; Seattle Supersonics; El Dirty Pijama Party; MSG/Robin McAuley; El Diablo de Shanghai; Mandanga Pika Pika; Partiendo La Pana; Romanthica/Lex Lüger; Ginestà; Grunge Is Not Dead; the Nov 6 RazzClub/Fuego bill; the Nov 7 RazzClub/Human bill; Las Pastillas del Abuelo; Chameleons; Palo Domado.
+  - **Cancelled:** Feeble Little Horse, Nov 5 — verified on detail page, not added.
+  - **Relocation resolved:** Master Boot Record/Fulci/Arottenbit, Nov 7. Razzmatazz says Change of venue; followed promoter Madness Live, searched the artist and opened its ticket page. Correct venue is **Wolf, Almogàvers 88**, doors 18:00, sets 18:45/19:45/21:15. Added as a separate moved-show discovery, not as a Razzmatazz event.
+  - **Misleading URL:** `/08-11-2026-la-h-no-murio/` actually displays **Nov 12**; excluded from this window.
+  - **Time conflict:** Kid Francescoli detail says start 19:30 but doors 20:30; time left null with explicit warning. The Browning has no published start time. After-midnight club openings use the actual next calendar date, retaining the venue's billed night in descriptions.
+- **Santa Mònica — recovered:** opened working Catalan homepage and followed Agenda. Read/scrolled October, then selected **Novembre AND 2026**; month-only selection warns that year is missing and does not refresh results. Scrolled November to its end (Nov 26), then opened all six in-window official detail pages. Added 7 records including the distinct exhibition opening from GRAF.
+  - **7 records:** Boom Crash Candy Crush (Oct 28–Jan 31) and opening (Oct 28, 19:00–20:30); Shona Illingworth (Oct 29); Luz ígnea (Nov 3); Interrupcions (Nov 4); Veus Lliures and Tatiana Bazzichelli (Nov 5).
+  - **Primary-source discrepancies:** Luz ígnea ends 20:10 on the venue detail, not GRAF's 20:15; Veus Lliures ends 20:15, not GRAF's 20:00. Used venue details. Both Veus Lliures and Bazzichelli are published for Sala Bar at 19:00 Nov 5; retained both, flagged the clash rather than inventing a resolution.
+- **GRAF — recovered:** `/es/agenda/` and web fetch failed, but homepage → `/agenda/` worked in the browser. Scrolled, expanded **Veure Tot** under upcoming dates and checked the chronological list through Nov 8 into Nov 9 onward. Independently expanded the second **Veure Tot** under ongoing exhibitions, scrolled to the end and reached exhibitions ending in 2027. Opened selected detail pages, preserving full runs and distinguishing openings from exhibitions.
+  - **26 records beyond Santa Mònica:** Sâlmon; Panoràmic; Llet tallada; Kintos opening; Secrets de fabricació opening; Mai Bach-Ngoc Nguyen/Unknown Name; Ikram Bouloum; Art a la pàgina; Pol Guasch; Auri Alós; ArtsLibris; Jay Tan opening; Anna Dot/Libacions; apolo pablo/AnarCarCasa; foXXY boXXY; Albert Gironès fanzine workshop; IMMENSIVA; damoridemort/Xenia; Deep Forest opening; La Dolce Vista opening; Carlos Casas opening; Besòs performative walk; Overflow; Anima Mundi; Hacerse rala; Clin.
+  - **Dedupes:** Homesession and ARTefACTe list the same Mai Bach-Ngoc Nguyen performance; added once. Photoscriptures and its seminar were already present. Santa Mònica events corroborated across both sources, not duplicated.
+  - **Selection:** nearby L'Hospitalet included. Distant Girona/Tarragona/Lleida listings and family-only activities not selected. Other visible gallery/recurring listings were not all selected; the source is usable, not empty.
+  - **IMMENSIVA:** festival Nov 4–13; exhibition sessions Nov 5–9 at 16:00/18:00/20:00, opening Nov 4 at 18:30; advance reservation required. Do not describe all 13 projects as on view in November: eight are in November and five belong to February 2027.
+- **Qlist — recovered:** city introduction was not the whole page. Declined cookies, expanded the first **Load more** in Events in Barcelona and scrolled; dated cards reached **Nov 29**. Opened ten event pages plus ICONIQA, followed **Visit website** links and verified primary pages where accessible.
+  - **10 records:** feminist/queer tango workshop; Manual para follarse a un macho con vagina; Freedom Otoño; POPair Halloween; HALAL; Festa del Fantasma Lesbià; YASS Halloween; TAN QUEER; Queer Game & Party Night; Queer Me Out.
+  - **Corrections from linked sources:** Freedom runs **Oct 30–Nov 1** (not Oct 30–31); Manual's full run is **Oct 21–Nov 1**, Wed–Sun 20:00 plus Sunday 12:30 shows. POPair's official current ticket page now confirms Oct 30–31, unlike the stale Halo link in Round 5; its header says 23:55 while terms say 00:30, so opening time is null and explicitly flagged. HALAL's festival page confirms Oct 31, 21:30, 120 minutes, free. BIG confirms Nov 7, 22:00–23:00 for Queer Me Out.
+  - **Limits:** Queer Game's Gayout primary link returned 403; Qlist verifies date and meeting point but not time/price. No speculative weekly recurrences were generated. ICONIQA is counted under Razzmatazz, not twice. Diversivas, Transplantades and Tu Peluca were already present. Support-group meetings and repetitive venue listings not selected.
+- **Related data correction:** fixed Nov 5 El Dúplex's source link, which incorrectly reused the Oct 29 URL.
+- **Validation:** parsed JSON; all required fields present; no duplicate normalized name/start pairs; valid date ranges, HH:MM times, categories, music-only genres and HTTP(S) links; all additions overlap the target weeks; whitespace check passed. No Supabase writes or commits.
+
+### Round 5 — approved database upload receipt
+
+- **Approval:** user requested "ok upload to database" on 2026-10-26.
+- **Destination:** configured Bootsing Supabase project, account scoped using `DEFAULT_USER_ID`; no other account touched.
+- **Selection:** only JSON events overlapping **2026-10-26–2026-11-08**, not all 239 historical records. 131 candidates, **125 inserted**, six existing normalized name/start matches skipped.
+- **Existing matches preserved:** Counter-Information; A Museum Outside the Museum; Barcelona 2035; Proyecto Extramuros — Dora García; The Secret Life of Plants; Festival Sâlmon. Sâlmon's existing `interesting` status retained.
+- **Replacement:** no existing events started in either target week, so no deletion was needed. All **265 pre-existing rows** were compared after upload and remained unchanged, including saved statuses. Account now has **390 events**.
+- **Calendar metadata:** appended Oct 26–Nov 1 and Nov 2–8 at positions 9 and 10; existing weeks preserved.
+- **Persistence verified:** re-read every inserted event and compared all mapped fields; verified each researched candidate is present exactly once by normalized name/start, and both calendar weeks exist. Independent database query confirms **72 events visible Oct 26–Nov 1** and **71 visible Nov 2–8**, counting spanning events in each applicable week.
+- **Remaining research caveats:** source conflicts and incomplete Apolo favorite-venue coverage noted above are unchanged; upload did not invent or re-research missing data.

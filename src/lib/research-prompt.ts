@@ -48,8 +48,24 @@ The user's preferences (from their Configuration page):
 ${formatPreferences(ctx.preferences)}
 
 How to work:
-- Use web_search to find events actually scheduled in that date window — venue programmes, listings sites,
-  ticketing pages, official calendars. Prefer sourced, verifiable events over guesses.
+- Work through the entire date window, not just the first few search results or the first page of an agenda.
+  Search official venue calendars, listings and ticketing pages for the full week; check each relevant
+  date and include the final days of the window. Give favorite venues and required sources a deliberate
+  pass rather than assuming search results represent their complete agendas.
+- Treat an agenda preview, search snippet, first browser snapshot, or above-the-fold content as incomplete
+  until pagination and lazy-loaded content have been checked. When browser interaction is available, open
+  the real agenda, dismiss obstructing consent prompts, choose an all-events view, navigate to every target
+  date/month, and scroll the actual page/list to the bottom in increments. Wait for lazy-loaded results;
+  continue scrolling and use date controls, "load more", or pagination until the end is reached and another
+  scroll produces no new events. If the list has its own scrollable container, scroll that too.
+- Open the individual detail page for every relevant candidate event and verify date, venue, time, price and
+  status there; do not assume listing cards contain all details. Exclude cancelled events and identify
+  sold-out status when shown.
+- If the browser or full agenda cannot be accessed, do not silently report the source as empty. Search the
+  venue/source together with each target date (or with the full date window), follow specific event links,
+  and corroborate through another reputable listing or ticketing page. If the full schedule still cannot be
+  verified, treat that source as partial/blocked, keep any independently verified events, and mention the
+  coverage gap in the final reply rather than claiming "no events."
 - Also check which major cultural festivals in the area (film, music, art, performance — e.g. the Sitges
   Film Festival) run during the window. Include the relevant ones even though they are large and well known.
 - Only include an event if you found real evidence for it. Do NOT invent events, dates, venues, or prices.

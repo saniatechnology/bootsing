@@ -120,17 +120,39 @@ exception.)*
 - Only include **real events** found on a real source (venue site, ticketing page, listings
   site, official festival program). Every event gets a `link` to its most specific source.
 - Prefer primary sources (venue / official program) over aggregators.
-- **Dig past incomplete previews.** Many venue sites render their agenda with JavaScript,
-  so a plain page fetch only returns the first few server-rendered days. If a source looks
-  truncated or incomplete, do not stop there — do what it takes to get the full listing:
-  - Open the page in the **browser tool** (which runs the site's JavaScript like a real
-    browser) and **scroll** and/or **click** through the calendar, date cells, "load more",
-    pagination, or filter controls until all events for the target week are loaded.
-  - If the venue's own site still won't surface the full week, find the venue's events on
-    another Barcelona listings site that carries them (e.g. ticketing pages, graf.cat,
-    bcn.convoca.la, or similar aggregators) and source the events from there instead.
-  - Only conclude a venue has no events in the week after you've actually confirmed the full
-    week is loaded — never because the first partial view happened to be empty.
+- **Dig past incomplete previews — mandatory completeness gate.** Venue agendas may use
+  JavaScript, lazy loading, cookie overlays, filters, and date pickers. A plain fetch, the
+  initial browser snapshot, or the first visible results are not a complete agenda. **Never
+  report "no events" or finish a source pass based only on an initial preview, search
+  snippet, or above-the-fold page.** For each required source and favorite venue:
+  1. Open its actual agenda in the browser when available. Dismiss cookie/consent overlays
+     if they block content. Select an all-events view and remove restrictive filters unless
+     a filter is needed to include the relevant categories.
+  2. Navigate the calendar to every target date/week. If target dates are in a later month,
+     use the calendar's next/previous controls; do not assume the initially selected month
+     or week is the only one available.
+  3. **Scroll the actual page to the bottom** to trigger lazy loading. If the agenda/list
+     has its own scrollable container, scroll that container too. Continue scrolling in
+     increments and wait for loading after each scroll until the end is reached and another
+     scroll produces no new events. Use "load more", next-page, date-cell, and other
+     pagination controls as well. A single scroll or snapshot is not proof of completeness.
+  4. Enumerate every relevant event in the target window, including small-room and club
+     listings and the final days of the week. For every relevant candidate, open its own
+     detail page and verify its actual date, venue, time, ticket status, price, and
+     description. Do not rely on the listing card alone when a detail page exists. Exclude
+     cancelled events and record sold-out status when relevant.
+  5. Before marking a source complete, compare the loaded dates with the entire target
+     window. Record in the research log the date range checked and actions used (scrolling,
+     pagination, filters, or calendar navigation), plus any limitation that prevented full
+     verification.
+  - If browser interaction is unavailable or still fails, do not silently treat the source
+    as empty. Search for the venue/source plus each target date or week, follow specific
+    event links to their detail pages, and corroborate with another reputable listing or
+    ticketing site. Mark the source **partial/blocked** in the log if the full schedule
+    still cannot be verified; continue with other sources and report the gap.
+  - Only conclude a venue has no relevant events after checking the full target date range
+    and reaching the end of the loaded listing. If completeness cannot be established, the
+    result is "not verified", not "no events".
 - **Open each event's own detail page for the full data.** Agenda / listing / calendar views
   usually show only a title and maybe a room — the **start time, door time, price, and full
   description often live only on the individual event page**. Click through to each event's
