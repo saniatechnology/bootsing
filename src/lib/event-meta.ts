@@ -45,6 +45,15 @@ export function matchesGroup(
   return group === "all" || groupsOf(meta, event).includes(group);
 }
 
+/** Selected groups combine with OR; an empty selection matches no events. */
+export function matchesGroups(
+  meta: CalendarMeta,
+  event: CalendarEvent,
+  groups: ReadonlySet<GroupKey>
+): boolean {
+  return groupsOf(meta, event).some((group) => groups.has(group));
+}
+
 /** Human-readable list of the event's groups, e.g. "Culture · Queer". */
 export function groupLabelsOf(meta: CalendarMeta, event: CalendarEvent): string {
   return groupsOf(meta, event)

@@ -19,7 +19,10 @@
           "detail": "Including the guided-tour (“Rutas”) program."
         },
         { "label": "Fashion" },
-        { "label": "Tech & software" },
+        {
+          "label": "Tech & software",
+          "detail": "In-person Barcelona congresses, conferences, talks, workshops, developer meetups, community gatherings, hackathons and startup or software events. Include relevant tech congresses even when large; exclude online-only sessions, webinars, job listings, grants and application deadlines."
+        },
         { "label": "Neighborhood festivals", "detail": "Festes majors, La Mercè, etc." },
         {
           "label": "“Chic but interesting” standout events",

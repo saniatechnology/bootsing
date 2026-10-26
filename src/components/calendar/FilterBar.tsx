@@ -5,33 +5,38 @@ import type { CalendarMeta, GroupKey } from "@/lib/types";
 
 interface FilterBarProps {
   meta: CalendarMeta;
-  activeGroup: GroupKey | "all";
-  onSelectGroup: (group: GroupKey | "all") => void;
+  activeGroups: ReadonlySet<GroupKey>;
+  onToggleGroup: (group: GroupKey) => void;
+  onToggleAll: () => void;
 }
 
-/** Explore's group filter chips: All, plus one per configured group in its colour. */
-export function FilterBar({ meta, activeGroup, onSelectGroup }: FilterBarProps) {
-  const options: { key: GroupKey | "all"; label: string; color?: string }[] = [
-    { key: "all", label: "All" },
-    ...GROUP_KEYS.map((key) => ({
-      key,
-      label: meta.groupLabels[key],
-      color: meta.groupColors[key],
-    })),
-  ];
-
+/** Independently toggle groups, or select/deselect them all together. */
+export function FilterBar({ meta, activeGroups, onToggleGroup, onToggleAll }: FilterBarProps) {
+  const allSelected = GROUP_KEYS.every((group) => activeGroups.has(group));
   return (
     <div className="group-filter" role="group" aria-label="Filter events by group">
-      {options.map(({ key, label, color }) => (
+      <button
+        type="button"
+        className={`group-chip${allSelected ? " on" : ""}`}
+        aria-pressed={allSelected}
+        onClick={onToggleAll}
+      >
+        All
+      </button>
+      {GROUP_KEYS.map((key) => (
         <button
           key={key}
           type="button"
-          className={`group-chip${activeGroup === key ? " on" : ""}`}
-          aria-pressed={activeGroup === key}
-          onClick={() => onSelectGroup(key)}
+          className={`group-chip${activeGroups.has(key) ? " on" : ""}`}
+          aria-pressed={activeGroups.has(key)}
+          onClick={() => onToggleGroup(key)}
         >
-          {color && <span className="catdot" aria-hidden="true" style={{ background: color }} />}
-          {label}
+          <span
+            className="catdot"
+            aria-hidden="true"
+            style={{ background: meta.groupColors[key] }}
+          />
+          {meta.groupLabels[key]}
         </button>
       ))}
     </div>

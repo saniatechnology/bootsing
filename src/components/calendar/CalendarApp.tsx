@@ -8,7 +8,9 @@ import type { ActiveRequest } from "@/hooks/useResearch";
 import { useSelection } from "@/hooks/useSelection";
 import { useWeekNavigation } from "@/hooks/useWeekNavigation";
 import { api, errorMessage } from "@/lib/api";
-import { isOngoingEvent, matchesGroup } from "@/lib/event-meta";
+import { isOngoingEvent, matchesGroups } from "@/lib/event-meta";
+import { toggleAllInSet, toggleInSet } from "@/lib/selection";
+import { GROUP_KEYS } from "@/lib/types";
 import type { CalendarEvent, CalendarMeta, GroupKey } from "@/lib/types";
 import { browseHorizon, latestStart } from "@/lib/weeks";
 import { ChatPanel } from "../chat/ChatPanel";
@@ -37,7 +39,9 @@ interface CalendarAppProps {
  */
 export function CalendarApp({ initialEvents, meta, initialWeekIndex }: CalendarAppProps) {
   const [events, setEvents] = useState(initialEvents);
-  const [activeGroup, setActiveGroup] = useState<GroupKey | "all">("all");
+  const [activeGroups, setActiveGroups] = useState<ReadonlySet<GroupKey>>(
+    () => new Set(GROUP_KEYS)
+  );
   const [showOngoing, setShowOngoing] = useState(false);
   const [formTarget, setFormTarget] = useState<EventFormTarget | null>(null);
   const [confirmResearch, setConfirmResearch] = useState(false);
@@ -72,7 +76,7 @@ export function CalendarApp({ initialEvents, meta, initialWeekIndex }: CalendarA
     ? events.filter(
         (e) =>
           isOngoingEvent(e) &&
-          matchesGroup(meta, e, activeGroup) &&
+          matchesGroups(meta, e, activeGroups) &&
           e.start <= week[1] &&
           e.end >= week[0]
       )
@@ -154,7 +158,12 @@ export function CalendarApp({ initialEvents, meta, initialWeekIndex }: CalendarA
 
         <div className="controls">
           <WeekNav nav={nav} />
-          <FilterBar meta={meta} activeGroup={activeGroup} onSelectGroup={setActiveGroup} />
+          <FilterBar
+            meta={meta}
+            activeGroups={activeGroups}
+            onToggleGroup={(group) => setActiveGroups((current) => toggleInSet(current, group))}
+            onToggleAll={() => setActiveGroups((current) => toggleAllInSet(current, GROUP_KEYS))}
+          />
         </div>
       </header>
 
@@ -169,7 +178,7 @@ export function CalendarApp({ initialEvents, meta, initialWeekIndex }: CalendarA
           week={week}
           events={displayed}
           meta={meta}
-          activeGroup={activeGroup}
+          activeGroups={activeGroups}
           selectedIds={selection.selectedIds}
           onToggleSelect={selection.toggle}
           onSelectDay={selection.toggleAll}

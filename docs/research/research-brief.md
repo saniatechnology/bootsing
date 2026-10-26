@@ -62,7 +62,11 @@ and the music I like for dancing.
 6. Games / anime / comics / nerd culture
 7. Barcelona World Capital of Architecture 2026 — including the guided-tour ("Rutas") program
 8. Fashion
-9. Tech & software
+9. Tech & software — in-person Barcelona congresses, conferences, talks, workshops,
+   developer meetups, community gatherings, hackathons, and startup / software events.
+   Include relevant tech congresses even when large or well known; the small-scale music
+   bias must not exclude them. Exclude online-only sessions, webinars, job listings, grants,
+   and application deadlines. Tag these events `TECH`.
 10. Neighborhood festivals — festes majors, La Mercè, etc.
 11. "Chic but interesting" standout events — polished picks that are still a genuine choice,
     not tourist spectacle
@@ -102,6 +106,21 @@ Always check these on top of any other sources you might use.
 
 - Qlist Barcelona — check the dated event feed and load more results: https://qlist.app/cities/Spain/Barcelona/88
 - Halo LGBT Barcelona — queer events across the city: https://www.halolgbt.com/es/barcelona
+
+### Tech sources
+
+- Tech Barcelona's events agenda: https://www.techbarcelona.com/en/events/
+- Local developer/community event pages and dated Meetup or Luma listings.
+- Official congress, conference and venue programmes; verify the Barcelona location,
+  in-person attendance, actual event dates and ticket/registration details.
+
+### Calendar filter groups
+
+The four top-level filters are **Culture**, **Dancing**, **Queer**, and **Tech**.
+`TECH` belongs to the **Tech** group, coloured blue (`#2563EB`), not Culture.
+Groups can be selected independently; an event is visible when it belongs to **any**
+selected group. All toggles every group on/off; an empty selection shows no events.
+This is display filtering only: it does not change research scope or delete events.
 
 
 ### What to skip

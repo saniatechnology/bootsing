@@ -41,12 +41,12 @@ export const EVENT_STATUS_KEYS = ["boots", "maybe", "interesting"] as const;
 export type EventStatus = (typeof EVENT_STATUS_KEYS)[number];
 
 /**
- * The three high-level groups shown as filters in the UI. A category can
+ * The high-level groups shown as filters in the UI. A category can
  * belong to more than one group (see `CalendarMeta.catGroups`), so an event
  * can appear under multiple filters — e.g. a queer club night is both
  * "dancing" and "queer".
  */
-export const GROUP_KEYS = ["culture", "dancing", "queer"] as const;
+export const GROUP_KEYS = ["culture", "dancing", "queer", "tech"] as const;
 export type GroupKey = (typeof GROUP_KEYS)[number];
 
 /** An ISO 8601 calendar date string, e.g. "2026-09-17". */
@@ -80,10 +80,10 @@ export interface CategoryMeta {
 export interface CalendarMeta {
   cats: Record<CategoryKey, CategoryMeta>;
   genreLabels: Record<GenreKey, string>;
-  /** Which of the three filter groups each category belongs to; overlap is allowed. */
+  /** Which filter groups each category belongs to; overlap is allowed. */
   catGroups: Record<CategoryKey, GroupKey[]>;
   groupLabels: Record<GroupKey, string>;
-  /** Bar/dot color for each of the three groups. */
+  /** Bar/dot color for each group. */
   groupColors: Record<GroupKey, string>;
   /** Each tuple is [weekStart, weekEnd], both ISO dates, inclusive. */
   weeks: [IsoDate, IsoDate][];

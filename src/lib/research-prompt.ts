@@ -80,7 +80,7 @@ How to work:
 
 ${taxonomyPromptSection()}
 Pick the single best-fitting category for each event; the calendar sorts events into its culture / dancing /
-queer filters automatically from the category.
+queer / tech filters automatically from the category.
 
 When you have gathered everything, call submit_week_events exactly once with the full list of events. That is
 the only way to record results — do not just describe them in text.`;

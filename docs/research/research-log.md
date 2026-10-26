@@ -3,7 +3,7 @@
 Persistent, cross-round notes so future research passes don't repeat work.
 Keep it concise but human-readable. Update after every research round.
 
-- **Last round:** 2026-10-26 (by Copilot, via interactive browser and individual source pages; Round 5c)
+- **Last round:** 2026-10-26 (by Copilot, browser agendas plus original event/registration pages; Round 6, Tech-only, uploaded)
 - **Round 2:** 2026-09-21 — deep-dive on Sep 28–Oct 18 to populate the later weeks (added 27 events; TECH gap closed, Santa Mònica now fetchable).
 - **Round 3:** 2026-09-24 — user-supplied URL batch (La Mercè + club/party links). Added 11 events (ids 187–197). New fetchable sources: dice.fm (JSON-LD), luma.com. RA + Instagram still unreadable.
 - **Round 4:** 2026-10-02 (Claude Fable 5.1, via WebFetch/WebSearch) — Friday pass for the rest of the current week (Fri 02 → Sun 04 Oct). 37 events assembled + validated in **append** mode (replace would have wiped the Mon–Thu rows). **DB insert was blocked by the sandbox** — run `scratchpad/insert-weekend.mjs` (see TODO 0). New fetchable sources: laut.es, heliogabal.com, beteve.cat festa-major pages, eventosfrikis.com, retroplayingbcn.es, lapedrera.com, nitbcn.com. barcelona.cat now answers 418 on WCA/Virreina pages.
@@ -11,6 +11,7 @@ Keep it concise but human-readable. Update after every research round.
 - **Round 5b:** 2026-10-26 — retried Sala Apolo in the JavaScript browser, accepted the cookie prompt, paged the date picker to November and scrolled through the lazy-loaded schedule. Checked event detail pages and appended 25 eligible Apolo listings for 10-26..11-08 (including free Apologia nights and the recurring dance parties). No live database write.
 - **Round 5c:** 2026-10-26 — recovered Razzmatazz, Santa Mònica, GRAF and Qlist in the browser for 10-26..11-08. Added 81 records: 37 Razzmatazz, 7 Santa Mònica, 26 other GRAF discoveries, 10 Qlist discoveries and 1 Razzmatazz show moved to Wolf. JSON now contains 239 records. No live database write.
 - **Round 5 upload:** 2026-10-26 — user approved database upload. Of 131 JSON records overlapping Oct 26–Nov 8, inserted 125 and skipped six existing name/start matches. Added both calendar weeks; preserved all 265 existing events and their statuses. Verified live weekly counts: 72 and 71, including ongoing events.
+- **Round 6:** 2026-10-26 — user requested Tech-only research and upload for Oct 26–Nov 8. Added and uploaded **38 TECH events, 19 per week**, preserving all 390 prior events/statuses. Live total **428**, including **55 TECH** overall; target-week Tech counts **20 / 24**. JSON now contains **277** historical records.
 - **Window researched:** 2026-09-21 → 2026-11-08 (weeks of 09-21, 09-28, 10-05, 10-12, 10-26, 11-02)
 - **Brief change 2026-10-15:** scope widened to Barcelona + nearby towns (Sitges, Sant Cugat, Badalona, …); new interest 12 "Major cultural festivals" (incl. cinema), exempt from the smaller-wins bias; a regional festival sweep runs every round; multi-week events overlapping the target week are included with their real dates (dedupe on name + start). Earlier rounds followed the old rules, which is why Festival de Sitges was missed.
 - **Output file:** `research/researched-events.json`
@@ -31,6 +32,7 @@ Legend: ✅ useful & fetchable · ⚠️ partial (pagination/limited) · 🟨 JS
 | WCA2026 Architecture | barcelona.cat/capitalmundialarquitectura/en/programme | ⚠️ | 1310 activities, lazy-loaded/paginated. First page ≈ 20–24 Sep only. **October routes need pagination/browser automation** (known issue, see docs/architecture.md). |
 | Arts Santa Mònica (fav) | www.santamonica.cat/ca/visita/agenda | ✅ | Working Catalan agenda found through homepage. Read October, then select BOTH Novembre and 2026; selecting month alone leaves October results unchanged. Scrolled to end of November, through Nov 26. Detail pages may lack a main element: read body text instead. |
 | Tech Barcelona | techbarcelona.com/en/events | ✅ | Dated ecosystem events. Filter OUT online/webinars/giveaways/grants/abroad/deadlines. In-person BCN talks/meetups fill the TECH gap (Tech Up Nights, Shift AI, FAIR, afterworks). |
+| An Open Room Barcelona | anopenroom.com/barcelona | ✅ | Useful dated tech discovery agenda. Round 6 scrolled through both target weeks and beyond to Nov 13/footer. Open individual listings and follow original registration links: dates, prices and default two-hour durations can be wrong; see Round 6 corrections. |
 | graf.cat (mandatory) | graf.cat/agenda/ | ✅ | Open homepage, follow AGENDA; /es/agenda/ and direct fetch failed while browser /agenda/ worked. Scroll and click BOTH Veure Tot buttons: upcoming dates and ongoing exhibitions expand independently. Upcoming list checked beyond Nov 8; ongoing list reached exhibitions ending in 2027. Open detail pages; some links are openings, not full exhibition runs. |
 | WCA2026 CityMakers | barcelona.cat/capitalmundialarquitectura/es/programa?tipus_format=Rutas | ⚠️ | Rutas filter shows 325 results but still lazy-loaded. Got Oct 1–9 routes (CityMakers Summit, Llars Mundet, Can Batlló, Barcelona Valenta). Oct 10–18 routes still need date-filter/browser. |
 | Fundació Joan Miró | fmirobcn.org/en/exhibitions/ | 🟨 | Extraction failed. Try browser automation next round. |
@@ -238,3 +240,86 @@ Reason in brackets. Mostly big-room/mainstream per user's "skip" bias.
 - **Calendar metadata:** appended Oct 26–Nov 1 and Nov 2–8 at positions 9 and 10; existing weeks preserved.
 - **Persistence verified:** re-read every inserted event and compared all mapped fields; verified each researched candidate is present exactly once by normalized name/start, and both calendar weeks exist. Independent database query confirms **72 events visible Oct 26–Nov 1** and **71 visible Nov 2–8**, counting spanning events in each applicable week.
 - **Remaining research caveats:** source conflicts and incomplete Apolo favorite-venue coverage noted above are unchanged; upload did not invent or re-research missing data.
+
+### Tech setup — 2026-10-26 (no event research)
+
+- Added **Tech** as the fourth top-level calendar group, blue `#2563EB`.
+  Existing `TECH` events now belong to Tech instead of Culture; no event rows were changed.
+- Updated the brief, shared agent taxonomy, seed preferences and live Configuration preference:
+  include in-person Barcelona tech congresses, conferences, talks, workshops, developer meetups,
+  community gatherings, hackathons and startup/software events. Relevant large tech congresses
+  are eligible; exclude online-only sessions, webinars, job listings, grants and deadlines.
+- Applied `20261026183612_add_tech_group` to the live database, preserving other metadata and
+  preference items. Event count remains **390**, including **17 existing TECH events**.
+- Explore filters now toggle independently and combine with OR. All selects/deselects every
+  group; none selected shows no events. Grid, list and ongoing counts share these rules.
+- **No events researched, inserted, deleted or retagged in this setup task.**
+
+### Round 6 — Tech-only research and upload, 2026-10-26
+
+- **Scope override:** user's current request is **Oct 26–Nov 1 and Nov 2–8 only**, Tech only,
+  **append**, not the brief's default four-week replacement. Other categories and saved statuses untouched.
+- **Discovery completeness:** Tech Barcelona agenda opened in browser, rejected cookies and
+  scrolled incrementally through target dates to later events in February/May 2027.
+  Load more was already disabled with `done`; attempted click confirmed no further page.
+  An Open Room agenda scrolled in 14 increments, then to its footer: scrollY 13299,
+  document height 13715, viewport 416, 59 event links; listings included Nov 9–13 beyond scope.
+  A repeated footer-scroll check stalled in the browser tool; no claim of an exhaustive
+  citywide search. Canòdrom's Open Tech Week detail was checked; its browser scroll also
+  stalled, so the umbrella listing alone was not treated as complete or inserted as another event.
+- **Verification:** opened individual discovery listings and original Luma, Meetup, Eventbrite,
+  organiser and congress pages. Read structured calendar data as well as full descriptions,
+  programmes, ticket prices and registration status. Original sources won over aggregator defaults.
+  MozFest's JavaScript checkout was opened in browser to verify actual badge prices.
+- **New events / dedupe list (all `TECH`, full records in JSON):**
+  - **Oct 26–27:** Open Technology Research Symposium.
+  - **Oct 27–28:** Vaadin Create.
+  - **Oct 27:** W3PN x MozFest; Superhero Battler Arena Hackathon; Mozilla Barcelona Meetup;
+    ReactJS/Lodgify; DevOpsDays BCN Meetup.
+  - **Oct 28–30:** Mozilla Festival; Decidim Fest.
+  - **Oct 28:** Ethereum @ MozFest; Product & Tech: Betting the Company; Building AI in Europe.
+  - **Oct 29:** FutureTravel Summit; HR/AI roundtable; Tech Spirit BIVA (Sant Cugat);
+    Snowflake Cortex Code lab; ProductTank at MANGO; TechBio at Cosymbio Labs.
+  - **Oct 30:** BSides Barcelona.
+  - **Nov 2:** Urban Mobility Challenges symposium; Lighthouse Innovation Day; MobiNexus.
+  - **Nov 3–5:** Smart City Expo; Barcelona Deep Tech Summit; Tomorrow.Mobility;
+    Tomorrow.Blue Economy; Barcelona Cybersecurity Congress.
+  - **Nov 3–4:** Digital Health Conference.
+  - **Nov 3:** Cloud Native Sustainability Month; 22@Afterwork.
+  - **Nov 4:** Data Products & Data Security; Women in Tech at Monzo.
+  - **Nov 5:** Codeway x Google Growth Meetup; TechFems AI hiring talk; UX Hub/SITA ecosystem design.
+  - **Nov 6:** WomanLiderTIC. **Nov 6–8:** PyConES. **Nov 7:** Claude & Coffee.
+- **Existing in-window Tech events preserved, not reinserted:** Shona Illingworth; MIRA x
+  Syncra VJam; MIRA.exe; Tatiana Bazzichelli; Body, Algorithm, Image; IMMENSIVA Festival.
+- **Important primary-source corrections / restrictions:**
+  - Codeway actual event **Nov 5, 18:00**, not Tech Barcelona's Oct 27. Applications close Oct 30.
+  - Le Wagon/WTM **Nov 4, 18:00–20:30, free**, not discovery listing Nov 5 / €10.
+  - Snowflake official calendar and Meetup both confirm **Oct 29, 18:00–20:00 CET**;
+    descriptions retain stale Oct 8 text. Official Snowflake calendar shows 17:00–19:00 UTC.
+  - W3PN updated agenda **16:00–21:00**, header ends 20:00. Mozilla meetup agenda ends
+    20:00, header 21:00. React doors 18:00, agenda ends 20:45. DevOps agenda ends 21:00,
+    header 20:30. Preserve the conflict notes rather than inventing agreement.
+  - Eventbrite confirms BSides **09:00–18:00**, WomanLiderTIC **09:30–19:00**, urban
+    mobility symposium **09:00–14:00**, MobiNexus **14:30–17:30**, FutureTravel **09:15–18:00**.
+  - Mozilla meetup full/waitlist; TechBio and HR roundtable registration closed.
+    TechBio and Claude & Coffee keep private street addresses private. Monzo prioritises
+    women, welcomes allies and requires ID. Several other office events also require ID.
+  - PyConES programme starts Friday workshops at **16:00** while generic ticket timing differs;
+    stored programme time and noted discrepancy. Decidim page has stale 2025 help text:
+    use the actual 2026 introduction/programme.
+  - Congress passes have different entitlements; co-location is not universal access.
+    Deep Tech advertises free registration including Smart City Expo. Cybersecurity Expo+
+    code `R4SMYDVA` is advertised by Tech Barcelona, not guaranteed redeemed/available.
+- **Skipped:** online TaleS/preincubation programmes; Web Summit Lisbon and Porto conference
+  (outside geography); application deadlines; recruitment-only job fair and job-search session;
+  generic marketing breakfast (weak tech fit). CyberSec's Nov 3 congress session is covered
+  by the parent congress rather than duplicated as another event.
+- **Out of window:** Gartner IT Symposium Nov 9–12; STEM Women Congress Nov 10;
+  DevOpsDays Barcelona Nov 13–14; Bcombinator AI Day and HackIAmm Nov 26;
+  Tech Spirit Barcelona Dec 2. Not uploaded.
+- **Upload receipt:** 38 new candidates validated with the app's `newEventInputSchema`;
+  no name/start or source/start duplicates against the configured account. Inserted **38**
+  (IDs **430–467**), skipped **0**, deleted/updated **0**. Existing calendar weeks already
+  present; no metadata changes needed. Re-read and compared every inserted field and all
+  **390 pre-existing rows**, including statuses. Live total **428**, **55 TECH** overall.
+  Target weeks now show **20 / 24 TECH** and **91 / 90 events across all categories**.

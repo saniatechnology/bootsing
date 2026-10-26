@@ -30,6 +30,7 @@ describe("buildSystemPrompt", () => {
 
   it("explains the shared taxonomy", () => {
     expect(buildSystemPrompt(base)).toContain("reggaeton / salsa / bachata -> latin");
+    expect(buildSystemPrompt(base)).toContain("culture, dancing, queer, and tech");
   });
 });
 
@@ -69,6 +70,16 @@ describe("buildResearchPrompt", () => {
 
   it("explains the shared taxonomy", () => {
     expect(buildResearchPrompt(ctx)).toContain("Music genre tags (MUS category only)");
+  });
+
+  it("includes Barcelona tech gatherings, congresses and the separate Tech filter", () => {
+    const prompt = buildResearchPrompt(ctx);
+    expect(prompt).toContain("Use TECH for in-person technology events in Barcelona");
+    expect(prompt).toContain("congresses, conferences, talks, workshops");
+    expect(prompt).toContain("developer meetups, community gatherings, hackathons");
+    expect(prompt).toContain("Include relevant tech congresses even when large");
+    expect(prompt).toContain("exclude online-only sessions, webinars");
+    expect(prompt).toContain("TECH maps to its own blue Tech filter, not Culture");
   });
 
   it("covers nearby towns and lets multi-day events keep their real dates", () => {

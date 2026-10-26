@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   editEventToolInputSchema,
   eventPatchSchema,
+  findEventsInputSchema,
   httpUrlOrEmpty,
   newEventInputSchema,
   proposedActionSchema,
@@ -18,6 +19,13 @@ const minimalEvent = {
   desc: "",
   link: "https://x.dev",
 };
+
+describe("findEventsInputSchema", () => {
+  it("accepts the new tech group for calendar lookups", () => {
+    expect(findEventsInputSchema.parse({ group: "tech" })).toEqual({ group: "tech" });
+    expect(findEventsInputSchema.safeParse({ group: "unknown" }).success).toBe(false);
+  });
+});
 
 describe("httpUrlOrEmpty", () => {
   it("accepts http(s) URLs and the empty string", () => {

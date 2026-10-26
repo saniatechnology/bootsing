@@ -2,7 +2,7 @@
 
 import { Fragment, useState, type ReactNode } from "react";
 import { fmtDateRange, fmtTimeRange } from "@/lib/dates";
-import { groupLabelsOf, matchesGroup, primaryGroupColor } from "@/lib/event-meta";
+import { groupLabelsOf, matchesGroups, primaryGroupColor } from "@/lib/event-meta";
 import { buildWeekLayout } from "@/lib/grid";
 import { activateOnKey } from "@/lib/keyboard";
 import type { CalendarEvent, CalendarMeta, GroupKey } from "@/lib/types";
@@ -14,7 +14,7 @@ interface EventListProps {
   week: WeekRange;
   events: CalendarEvent[];
   meta: CalendarMeta;
-  activeGroup?: GroupKey | "all";
+  activeGroups?: ReadonlySet<GroupKey>;
   selectedIds: ReadonlySet<number>;
   onToggleSelect: (id: number) => void;
   onEdit: (event: CalendarEvent) => void;
@@ -36,7 +36,7 @@ export function EventList({
   week,
   events,
   meta,
-  activeGroup = "all",
+  activeGroups,
   selectedIds,
   onToggleSelect,
   onEdit,
@@ -48,7 +48,9 @@ export function EventList({
   const [expandedId, setExpandedId] = useState<number | null>(null);
 
   const toggleExpanded = (id: number) => setExpandedId((prev) => (prev === id ? null : id));
-  const visibleRows = layout.rows.filter((r) => matchesGroup(meta, r.event, activeGroup));
+  const visibleRows = layout.rows.filter(
+    (r) => !activeGroups || matchesGroups(meta, r.event, activeGroups)
+  );
   if (visibleRows.length === 0) return null;
 
   return (

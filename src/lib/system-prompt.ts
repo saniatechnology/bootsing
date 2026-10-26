@@ -64,7 +64,7 @@ Tools:
   than inventing one.
 
 ${taxonomyPromptSection()}
-Events are sorted into three overlapping filter groups — culture, dancing, and queer — automatically from
+Events are sorted into four filter groups — culture, dancing, queer, and tech — automatically from
 their category, so just pick the best-fitting category.
 
 When the user describes a new event in plain language, fill in reasonable values for unspecified fields

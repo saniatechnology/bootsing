@@ -34,7 +34,7 @@
     },
     "TECH": {
       "label": "Tech & software",
-      "color": "#48808A"
+      "color": "#2563EB"
     },
     "NEIGH": {
       "label": "Neighborhood festivals",
@@ -60,12 +60,14 @@
   "groupLabels": {
     "culture": "Culture",
     "dancing": "Dancing",
-    "queer": "Queer"
+    "queer": "Queer",
+    "tech": "Tech"
   },
   "groupColors": {
     "culture": "#6B8F71",
     "dancing": "#D9704B",
-    "queer": "#C64E8C"
+    "queer": "#C64E8C",
+    "tech": "#2563EB"
   },
   "catGroups": {
     "IND": ["culture"],
@@ -76,7 +78,7 @@
     "GAME": ["culture"],
     "ARCH": ["culture"],
     "FASH": ["culture"],
-    "TECH": ["culture"],
+    "TECH": ["tech"],
     "NEIGH": ["culture", "dancing"],
     "CHIC": ["culture"],
     "BONUS": ["culture"]

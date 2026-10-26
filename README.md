@@ -109,6 +109,11 @@ flows. In short:
   proposal you approve, and only approved actions are applied.
 - Research deletes the week's events and inserts what Claude found, so it is
   confirmed first when the week isn't empty.
+- Explore has independent **Culture**, **Dancing**, **Queer** and blue **Tech**
+  filter chips. Select any combination to show events in any selected group;
+  **All** toggles all four on/off. With none selected, no events are shown.
+  Tech includes in-person Barcelona congresses, talks, meetups and other
+  technology gatherings; existing `TECH` events appear there automatically.
 
 ## Personalising
 

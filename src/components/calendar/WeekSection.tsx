@@ -3,7 +3,7 @@
 import { Fragment, useState } from "react";
 import type { ReactNode } from "react";
 import { dayOfWeekAbbr, toIsoDate } from "@/lib/dates";
-import { matchesGroup, primaryGroupColor } from "@/lib/event-meta";
+import { matchesGroups, primaryGroupColor } from "@/lib/event-meta";
 import { buildWeekLayout } from "@/lib/grid";
 import { activateOnKey } from "@/lib/keyboard";
 import type { CalendarEvent, CalendarMeta, GroupKey, IsoDate } from "@/lib/types";
@@ -18,7 +18,7 @@ interface WeekSectionProps {
   week: WeekRange;
   events: CalendarEvent[];
   meta: CalendarMeta;
-  activeGroup: GroupKey | "all";
+  activeGroups: ReadonlySet<GroupKey>;
   selectedIds: ReadonlySet<number>;
   onToggleSelect: (id: number) => void;
   /** Toggle every listed event's selection together (a day header click). */
@@ -41,7 +41,7 @@ export function WeekSection({
   week,
   events,
   meta,
-  activeGroup,
+  activeGroups,
   selectedIds,
   onToggleSelect,
   onSelectDay,
@@ -54,7 +54,7 @@ export function WeekSection({
   const layout = buildWeekLayout(events, week);
   const [expandedId, setExpandedId] = useState<number | null>(null);
 
-  const isHidden = (event: CalendarEvent) => !matchesGroup(meta, event, activeGroup);
+  const isHidden = (event: CalendarEvent) => !matchesGroups(meta, event, activeGroups);
   const toggleExpanded = (id: number) => setExpandedId((prev) => (prev === id ? null : id));
 
   // The expanded event's detail row is injected as a full-width grid row right
@@ -93,6 +93,11 @@ export function WeekSection({
 
   return (
     <section>
+      {activeGroups.size === 0 && (
+        <p className="note" role="status">
+          No categories selected. Select a category above to show events.
+        </p>
+      )}
       <DayScroller dayCount={layout.dayCount}>
         <div
           className="grid"
@@ -195,7 +200,7 @@ export function WeekSection({
         week={week}
         events={events}
         meta={meta}
-        activeGroup={activeGroup}
+        activeGroups={activeGroups}
         selectedIds={selectedIds}
         onToggleSelect={onToggleSelect}
         onEdit={onEdit}
